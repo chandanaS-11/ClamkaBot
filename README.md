@@ -113,6 +113,8 @@ cd frontend
 npm install
 npm run dev
 ```
+Local Frontend URL: http://localhost:5174/
+
 
 Open the local URL displayed by Vite in your browser.
 
