@@ -1,11 +1,12 @@
+
 services:
   - type: web
     name: ClamKaBot
     runtime: python
     rootDir: backend
-    pythonVersion: "3.10.13"
     buildCommand: pip install --no-cache-dir -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+
     envVars:
       - key: PYTHON_VERSION
         value: "3.10.13"
@@ -13,15 +14,15 @@ services:
         sync: false
       - key: SECRET_KEY
         sync: false
-      - key: GITHUB_TOKEN
+      - key: GROQ_API_KEY
         sync: false
       - key: LLM_MODEL
-        value: "mistral-small-2503"
+        value: "openai/gpt-oss-20b"
       - key: LLM_ENDPOINT
-        value: "https://models.inference.ai.azure.com"
+        value: "https://api.groq.com/openai/v1"
       - key: MAX_ROWS
         value: "1000"
       - key: QUERY_TIMEOUT
         value: "5"
       - key: CORS_ORIGINS
-        value: "https://clam-ka-bot.vercel.app,http://localhost:5173"
+        value: "https://clam-ka-bot.vercel.app,http://localhost:5174"
